@@ -1,0 +1,27 @@
+name: Daily Yandex Report
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # Запуск каждый день в 6:00 по UTC (это 9:00 по Москве)
+  workflow_dispatch: # Позволяет запускать скрипт вручную по кнопке
+
+jobs:
+  run-reports-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Yandex Data Fetcher
+        run: node index.js
+
+      - name: Run AI Auditor
+        run: node ai-audit.js
